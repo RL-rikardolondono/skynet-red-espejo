@@ -25,7 +25,6 @@ jobs:
         with:
           repository: RL-rikardolondono/skynet-red-web
           path: web
-          include-hidden-files: true
       - name: Ajustar para red.skynetgenesis.com
         run: |
           rm -rf web/.git web/.github web/sitemap.xml
