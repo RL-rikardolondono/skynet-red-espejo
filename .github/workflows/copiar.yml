@@ -21,17 +21,19 @@ jobs:
       name: github-pages
       url: ${{ steps.publicar.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           repository: RL-rikardolondono/skynet-red-web
           path: web
+          include-hidden-files: true
       - name: Ajustar para red.skynetgenesis.com
         run: |
           rm -rf web/.git web/.github web/sitemap.xml
           echo red.skynetgenesis.com > web/CNAME
           printf 'User-agent: *\nDisallow: /\n' > web/robots.txt
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: web
+          include-hidden-files: true
       - id: publicar
         uses: actions/deploy-pages@v4
