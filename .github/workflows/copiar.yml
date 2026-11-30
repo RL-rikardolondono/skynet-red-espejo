@@ -30,9 +30,8 @@ jobs:
           rm -rf web/.git web/.github web/sitemap.xml
           echo red.skynetgenesis.com > web/CNAME
           printf 'User-agent: *\nDisallow: /\n' > web/robots.txt
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: web
-          include-hidden-files: true
       - id: publicar
         uses: actions/deploy-pages@v4
