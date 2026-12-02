@@ -30,9 +30,16 @@ jobs:
           rm -rf web/.git web/.github web/sitemap.xml
           echo red.skynetgenesis.com > web/CNAME
           printf 'User-agent: *\nDisallow: /\n' > web/robots.txt
-      - uses: actions/upload-pages-artifact@v5
+      # El empaque propio incluye la carpeta .well-known (assetlinks.json), que upload-pages-artifact omite.
+      # Sin ese archivo Android no reconoce la app y le muestra la barra con la dirección.
+      - name: Empacar (con .well-known)
+        run: tar --dereference --hard-dereference -cvf "$RUNNER_TEMP/artifact.tar" -C web --exclude=.git --exclude=.github . >/dev/null && test -f web/.well-known/assetlinks.json
+      - uses: actions/upload-artifact@v4
         with:
-          path: web
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
       # Si GitHub falla un momento al publicar, reintenta solo (2 veces, con espera) antes de dar error.
       - id: publicar
         continue-on-error: true
